@@ -1,0 +1,192 @@
+Table des matières
+1. Présentation générale du projet	2
+1.1. Contexte du projet	2
+1.2. Problématique	2
+1.3. Objectifs du projet	2
+PARTIE I : FONDEMENTS THÉORIQUES	3
+1. Présentation de Bitcoin et de TestNet4	3
+1.1. Qu'est-ce que Bitcoin ?	3
+1.2. Qu'est-ce que TestNet4 ?	3
+2. Comprendre la structure d'une transaction Bitcoin	3
+2.1. Les Inputs (entrées)	3
+2.2. Les Outputs (sorties)	4
+3. Les frais de transaction (Transaction Fees)	4
+4. Mempool	5
+5. Minage	5
+6: Confirmation	5
+7. Le modèle UTXO : Unspent Transaction Output	6
+7.1. Comment fonctionne le modèle UTXO ?	6
+7.2. Cycle de vie d'un UTXO	6
+7.3. Pourquoi Bitcoin utilise-t-il ce modèle ?	6
+7.4. Différence entre UTXO et compte bancaire	7
+PARTIE V : DISCUSSION ET LIMITES	7
+1. Les avantages du modèle UTXO	7
+2. Les limites du système	7
+CONCLUSION GENERALE	8
+SOURCES	8
+
+1. Présentation générale du projet
+1.1. Contexte du projet
+Bitcoin est une monnaie numérique décentralisée qui repose sur une technologie appelée Blockchain. Cette technologie permet d'effectuer des transactions entre utilisateurs sans nécessiter l'intervention d'un intermédiaire financier traditionnel.
+Contrairement au système bancaire classique, dans lequel les transactions sont enregistrées et validées par une institution centrale, Bitcoin utilise un réseau décentralisé de nœuds qui vérifient les transactions selon des règles communes.
+Pour comprendre concrètement le fonctionnement de ce système, il est nécessaire d'étudier la structure d'une transaction Bitcoin.
+Le présent projet s'appuie sur le réseau Bitcoin TestNet4, un environnement de test permettant de réaliser des transactions avec des bitcoins de test, sans utiliser de véritables bitcoins ayant une valeur monétaire.
+1.2. Problématique
+Comment une transaction Bitcoin est-elle construite, vérifiée, diffusée et confirmée sur le réseau TestNet4, et comment les mécanismes des entrées, sorties, frais et UTXO garantissent-ils son fonctionnement ?
+1.3. Objectifs du projet
+Les objectifs sont les suivants :
+1.	Comprendre le fonctionnement du réseau Bitcoin TestNet4.
+2.	Identifier les différentes composantes d'une transaction.
+3.	Comprendre le rôle des Inputs et Outputs.
+4.	Calculer et analyser les frais de transaction.
+5.	Comprendre le processus de confirmation.
+6.	Analyser le fonctionnement du modèle UTXO.
+7.	Réaliser une transaction réelle sur TestNet4.
+8.	Examiner les informations de la transaction à travers un explorateur Blockchain.
+PARTIE I : FONDEMENTS THÉORIQUES
+1. Présentation de Bitcoin et de TestNet4
+1.1. Qu'est-ce que Bitcoin ?
+Bitcoin est un système de paiement électronique décentralisé qui permet à deux personnes d'échanger de la valeur directement, sans passer obligatoirement par une banque.
+
+1.2. Qu'est-ce que TestNet4 ?
+TestNet4 est un réseau de test du protocole Bitcoin. Il utilise les mêmes principes fondamentaux que le réseau principal Bitcoin :
+•	Même mécanisme de transaction.
+•	Même modèle UTXO.
+•	Même principe de validation.
+•	Même mécanisme de minage Proof of Work.
+•	Même structure générale des blocs.
+La principale différence réside dans l'utilisation de bitcoins de test, qui n'ont pas de valeur monétaire réelle.
+Bitcoin Mainnet	Bitcoin TestNet4
+Réseau principal	Réseau de test
+BTC réels	BTC de test
+Valeur économique réelle	Pas de valeur monétaire
+Transactions réelles	Transactions expérimentales
+Utilisé pour les paiements	Utilisé pour les tests et apprentissages
+
+2. Comprendre la structure d'une transaction Bitcoin
+Une transaction Bitcoin représente une opération qui consomme des sorties de transactions précédentes et crée de nouvelles sorties. Elle est principalement composée de :
+2.1. Les Inputs (entrées)
+Les Inputs représentent les sorties de transactions antérieures que l'utilisateur souhaite dépenser.
+Exemple :Alice possède deux UTXO :
+UTXO	Montant
+UTXO 1	0,006 BTC
+UTXO 2	0,005 BTC
+Total	0,011 BTC
+Elle souhaite envoyer 0,008 BTC à Bob. Son portefeuille peut sélectionner les deux UTXO pour construire la transaction. Les deux UTXO deviennent alors les Inputs de la nouvelle transaction. On ne retire pas directement 0,008 BTC d'un solde global. On dépense des sorties antérieures disponibles.
+2.2. Les Outputs (sorties)
+Les Outputs représentent les nouvelles destinations des bitcoins. Chaque Output contient principalement deux éléments :
+•	Value : montant transféré en satoshis.
+•	ScriptPubKey : conditions qui déterminent comment cette sortie pourra être dépensée.
+Dans notre exemple, Alice souhaite envoyer 0,008 BTC à Bob.
+Elle possède deux UTXO :
+0,006 + 0,005 = 0,011 BTC.
+Elle crée deux Outputs :
+Output	Bénéficiaire	Montant
+Output 1	Bob	0,008 BTC
+Output 2	Alice (Change)	0,0029 BTC
+Total		0,0109 BTC
+
+Parce que la transaction doit également payer des frais de 0,0001 BTC.
+Le calcul est donc :
+0,011 - 0,008 - 0,0001 = 0,0029 BTC. On l'appelle Change Output.
+Attention : le Change Output n'est pas obligatoire dans toutes les transactions. Il apparaît lorsqu'il reste une valeur à restituer après paiement et frais.
+3. Les frais de transaction (Transaction Fees)
+Les frais représentent le montant que l'utilisateur laisse aux mineurs en contrepartie de l'inclusion de sa transaction dans un bloc.
+La formule fondamentale est :
+Transaction Fee = Total Inputs - Total Outputs
+Comment les frais sont-ils déterminés ?
+Les frais dépendent principalement de la taille de la transaction en virtual bytes (vB) et du taux de frais choisi.
+Formule :
+Fee = Transaction Size × Fee Rate
+Exemple :
+Élément	Valeur
+Taille de transaction	200 vB
+Taux de frais	10 sat/vB
+Frais totaux	2 000 sats
+
+Plus une transaction occupe d'espace dans un bloc, plus elle peut nécessiter de frais importants, à taux de frais identique.
+4. Mempool
+Si elle est valide et respecte les politiques de relais du nœud, la transaction peut être conservée dans son mempool. Le mempool est un espace de stockage temporaire des transactions non confirmées.
+Attention : il n'existe pas un mempool mondial unique. Chaque nœud possède son propre ensemble de transactions en attente.
+5. Minage
+Les mineurs sélectionnent des transactions et les intègrent dans un bloc candidat.
+6: Confirmation
+Lorsqu'un bloc contenant la transaction est accepté dans la chaîne, la transaction obtient sa première confirmation.
+Nombre de confirmations
+Nombre de confirmations	Signification
+0	Transaction non encore incluse dans un bloc
+1	Transaction incluse dans un premier bloc
+2	Un bloc supplémentaire a été ajouté
+3	Trois blocs construits sur la chaîne contenant la transaction
+6	Six confirmations, généralement considérées comme une référence de prudence pour certains paiements importants
+
+7. Le modèle UTXO : Unspent Transaction Output
+UTXO signifie : Unspent Transaction Output. En français : sortie de transaction non dépensée. Il représente une sortie issue d'une transaction précédente qui n'a pas encore été utilisée comme Input d'une autre transaction.
+7.1. Comment fonctionne le modèle UTXO ?
+Imaginons qu'Alice reçoive 0,01 BTC. Cette réception crée un Output de 0,01 BTC. Tant qu'Alice ne dépense pas cette sortie, elle constitue un UTXO. Lorsqu'elle décide d'envoyer 0,006 BTC à Bob, elle consomme l'UTXO initial et crée de nouvelles sorties.
+7.2. Cycle de vie d'un UTXO
+Le cycle de vie peut être résumé ainsi :
+1.	Création d'un Output.
+2.	Conservation de cet Output dans l'ensemble des UTXO.
+3.	Sélection de cet Output comme Input.
+4.	Dépense de cet Output.
+5.	Création de nouveaux Outputs.
+6.	Mise à jour de l'ensemble des UTXO.
+7.3. Pourquoi Bitcoin utilise-t-il ce modèle ?
+Le modèle UTXO présente plusieurs avantages :
+•	Vérification de la disponibilité des fonds.
+•	Prévention de la double dépense.
+•	Vérification indépendante des transactions.
+•	Possibilité de traiter plusieurs transactions en parallèle.
+•	Traçabilité des mouvements de bitcoins.
+7.4. Différence entre UTXO et compte bancaire
+Modèle UTXO	Modèle de compte bancaire
+Fonds représentés par des sorties non dépensées	Fonds représentés par un solde
+Les sorties sont consommées	Le solde est débité
+De nouvelles sorties sont créées	Le solde est crédité
+Pas de compte global obligatoire dans le protocole	Compte bancaire individualisé
+
+PARTIE V : DISCUSSION ET LIMITES
+1. Les avantages du modèle UTXO
+Le modèle UTXO présente plusieurs avantages :
+
+•	Transparence des opérations.
+•	Vérification des fonds disponibles.
+•	Prévention de la double dépense.
+•	Traçabilité des transactions.
+•	Possibilité de vérifier indépendamment les opérations.
+2. Les limites du système
+Malgré ses avantages, Bitcoin présente également certaines limites :
+1. Volatilité : la valeur du Bitcoin peut connaître des fluctuations importantes.
+2. Frais variables : les frais dépendent notamment de la demande d'espace dans les blocs.
+3. Temps de confirmation : une transaction peut attendre dans le mempool avant d'être intégrée dans un bloc.
+4. Complexité technique : la gestion des clés privées, des signatures et des UTXO nécessite des connaissances spécifiques.
+5. Confidentialité limitée : les transactions sont publiques et traçables, même si les adresses ne révèlent pas directement l'identité civile de leurs utilisateurs.
+Conclusion générale
+L'étude d'une transaction Bitcoin sur TestNet4 permet de comprendre concrètement le fonctionnement technique et financier de la Blockchain.
+À travers cette expérience, nous avons observé que la transaction ne consiste pas simplement à transférer un montant d'une adresse à une autre. Elle repose sur un mécanisme plus complexe impliquant la consommation d'UTXO existants, la création de nouvelles sorties, le calcul des frais et la validation par les nœuds du réseau.
+Le mécanisme des confirmations permet ensuite de suivre l'intégration progressive de la transaction dans la Blockchain.
+Enfin, l'utilisation de TestNet4 offre un environnement expérimental particulièrement intéressant pour comprendre les mécanismes fondamentaux de Bitcoin sans exposer de véritables fonds.
+
+
+SOURCES
+Source	Contenu	Lien
+Satoshi Nakamoto (2008)	Bitcoin: A Peer-to-Peer Electronic Cash System	https://bitcoin.org/bitcoin.pdf
+
+Bitcoin Developer Documentation	Structure et fonctionnement des transactions	https://developer.bitcoin.org/devguide/transactions.html
+
+Bitcoin Core	Documentation officielle du logiciel	https://bitcoincore.org/en/doc/
+
+BIP 94	Définition du réseau Testnet4	https://github.com/bitcoin/bips/blob/master/bip-0094.mediawiki
+
+BIP 141	Segregated Witness et structure des transactions	https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki
+
+BIP 125	Replace-by-Fee	https://github.com/bitcoin/bips/blob/master/bip-0125.mediawiki
+
+Bitcoin Wiki	Explications du modèle UTXO	https://en.bitcoin.it/wiki/UTXO
+
+Mempool.space	Exploration de TestNet4	https://mempool.space/testnet4
+
+Blockstream	Exploration de TestNet4	https://blockstream.info/testnet4/
+
+
