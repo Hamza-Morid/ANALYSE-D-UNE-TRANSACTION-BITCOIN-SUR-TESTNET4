@@ -24,6 +24,6 @@ Le projet aborde également le rôle des frais de transaction, du Mempool, du mi
 | Nom et prénom | Compte GitHub |
 |PROFESSEUR ABDENNACER ELBASRI|---|
 | Hamza MORID | [@Hamza-Morid](https://github.com/Hamza-Morid) |
-| NAJLAA FARID | À compléter |
-| MOHAMMED EZZAHIDI | À compléter |
+| NAJLAA FARID | najlaafarid4-wq |
+| MOHAMMED EZZAHIDI | Ezzahidi-med |
 
