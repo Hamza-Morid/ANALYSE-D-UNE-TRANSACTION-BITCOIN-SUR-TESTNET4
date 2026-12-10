@@ -21,9 +21,9 @@ Le projet aborde également le rôle des frais de transaction, du Mempool, du mi
 
 ## 8. Membres du groupe
 
-| Nom et prénom | Compte GitHub |
-|PROFESSEUR ABDENNACER ELBASRI|---|
-| Hamza MORID | [@Hamza-Morid](https://github.com/Hamza-Morid) |
-| NAJLAA FARID | najlaafarid4-wq |
-| MOHAMMED EZZAHIDI | Ezzahidi-med |
+| Nom et prénom      | Compte GitHub |
+|P.ABDENNACER ELBASRI|(Abdennacer Elbasri)|
+| Hamza MORID        | Hamza-Morid  |
+| NAJLAA FARID       | najlaafarid4-wq |
+| MOHAMMED EZZAHIDI  | Ezzahidi-med |
 
