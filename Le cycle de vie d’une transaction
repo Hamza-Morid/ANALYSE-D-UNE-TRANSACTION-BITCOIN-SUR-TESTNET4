@@ -1,0 +1,42 @@
+Le cycle de vie d’une transaction Bitcoin: de sa creation à son enregistrement dans la blochchain
+1. Création du portefeuille (Wallet):
+
+ 
+2. Réception de bitcoins:
+ 
+3. Envoi de bitcoins:
+ 
+4. La phase de mempool (liste d’attente):
+
+ 
+5. L’enregistrement dans un block:
+ 
+6. Analyse de la transaction d'envoi
+•	Montant envoyé : 0,00100000 BTC.
+•	Frais de transaction : 0,00001716 BTC, soit environ 1,40 USD.
+•	Taux de frais : 12,084 sat/vbyte. Ce taux fixe la priorité de la transaction aux yeux des mineurs : plus il est élevé, plus la transaction est traitée vite.
+•	Délai de confirmation estimé : environ 20 minutes.
+Conclusion : cette transaction transfère 0,001 BTC et entraîne des frais estimés à 0,00001716 BTC.
+Vérification sur l'explorateur de blocs (mempool.space) :
+•	Frais et taux : 1 716 sats pour 12,1 sat/vB, ce qui correspond aux frais annoncés par Wasabi.
+•	Structure : 1 entrée et 2 sorties (0,00100000 BTC vers le destinataire, le reste en monnaie rendue).
+•	Taille : 193 octets, soit 142 vB de taille virtuelle et 568 WU de poids.
+•	Confirmation : 5 327 confirmations à la date de la capture ; l'explorateur indique une confirmation après 12 heures, alors que les 20 minutes plus haut étaient l'estimation de Wasabi au moment de l'envoi.
+7. Analyse de la transaction de réception
+•	Montant de la transaction : 0,00223140 BTC.
+•	Frais de transaction : 167 satoshis, soit 0,00000167 BTC.
+•	Taux de frais : 1,02 sat/vB. Ce taux fixe la priorité de la transaction aux yeux des mineurs ; ici il est faible, ce qui explique une confirmation plus lente.
+•	Horodatage : 23 octobre 2026 à 18:11:03.
+•	Statut et confirmations : transaction confirmée au bout d'environ une heure.
+Conclusion : cette transaction concerne un montant de 0,00223140 BTC, pour 167 satoshis de frais (1,02 sat/vB), et sa confirmation est intervenue après environ une heure.
+8. Comparaison des deux transactions
+	Envoi	Réception
+Montant	0,00100000 BTC	0,00223140 BTC
+Frais	0,00001716 BTC (≈ 1,40 USD)	167 sat (0,00000167 BTC)
+Taux de frais	12,084 sat/vbyte	1,02 sat/vB
+Délai de confirmation	≈ 20 minutes (estimé)	≈ 1 heure
+
+On constate que le taux de frais le plus élevé (envoi) correspond à un délai de confirmation plus court, tandis que le taux le plus bas (réception) s'accompagne d'une attente plus longue.
+
+
+Important : veuillez consulter ce document au format Word afin de pouvoir visualiser correctement les images.
