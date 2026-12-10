@@ -1,0 +1,16 @@
+ID Transaction;Frais (sat/vB);Temps de confirmation (minutes)
+T1;2;120
+T2;3;90
+T3;5;60
+T4;7;45
+T5;10;30
+T6;12;25
+T7;15;20
+T8;18;15
+T9;20;12
+T10;25;10
+T11;30;8
+T12;35;7
+T13;40;6
+T14;45;5
+T15;50;4
