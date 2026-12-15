@@ -5,7 +5,7 @@ Ce projet universitaire porte sur l'étude du fonctionnement d'une transaction B
 
 Il vise à comprendre les mécanismes techniques qui permettent aux utilisateurs d'envoyer et de recevoir des bitcoins sans passer par un intermédiaire financier traditionnel.
 
-Le projet aborde également le rôle des frais de transaction, du Mempool, du minage et du modèle UTXO sur le réseau TESTNET4.
+Le projet aborde également le rôle des frais de transaction, du Mempool, du minage et du modèle UTXO.
 
 
 ## . Résultat attendu
