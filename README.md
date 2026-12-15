@@ -8,7 +8,7 @@ Il vise à comprendre les mécanismes techniques qui permettent aux utilisateurs
 Le projet aborde également le rôle des frais de transaction, du Mempool, du minage et du modèle UTXO.
 
 
-## . Résultat attendu
+## . Résultat attendu de ce projet
 
 À l'issue de ce projet, nous souhaitons :
 
