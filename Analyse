@@ -105,7 +105,7 @@ Taux de frais	10 sat/vB
 Frais totaux	2 000 sats
 
 Plus une transaction occupe d'espace dans un bloc, plus elle peut nécessiter de frais importants, à taux de frais identique.
-4. Mempool
+4. Mempool (https://mempool.space/fr/)
 Si elle est valide et respecte les politiques de relais du nœud, la transaction peut être conservée dans son mempool. Le mempool est un espace de stockage temporaire des transactions non confirmées.
 Attention : il n'existe pas un mempool mondial unique. Chaque nœud possède son propre ensemble de transactions en attente.
 5. Minage
