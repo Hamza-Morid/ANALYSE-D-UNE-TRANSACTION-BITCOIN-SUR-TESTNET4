@@ -35,7 +35,7 @@ Montant	0,00100000 BTC	0,00223140 BTC
 Frais	0,00001716 BTC (≈ 1,40 USD)	167 sat (0,00000167 BTC)
 Taux de frais	12,084 sat/vbyte	1,02 sat/vB
 Délai de confirmation	≈ 20 minutes (estimé)	≈ 1 heure
-
+Commentaire:
 On constate que le taux de frais le plus élevé (envoi) correspond à un délai de confirmation plus court, tandis que le taux le plus bas (réception) s'accompagne d'une attente plus longue.
 
 
