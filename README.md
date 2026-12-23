@@ -5,7 +5,7 @@ Ce projet universitaire porte sur l'étude du fonctionnement d'une transaction B
 
 Il vise à comprendre les mécanismes techniques qui permettent aux utilisateurs d'envoyer et de recevoir des bitcoins sans passer par un intermédiaire financier traditionnel.
 
-Le projet aborde également le rôle des frais de transaction, du Mempool, du minage et du modèle UTXO.
+Le projet aborde également le rôle des frais de transaction, du Mempool, du minage et du modèle UTXO, et l'analyse de la relation entre les frais et le temps de confirmation d'une transaction.
 
 
 ## . Résultat attendu de ce projet
@@ -17,6 +17,7 @@ Le projet aborde également le rôle des frais de transaction, du Mempool, du mi
 - Comprendre le rôle des mineurs et du Mempool.
 - Vérifier concrètement les transactions à travers un explorateur Blockchain.
 - Mettre en évidence la relation entre les frais de transaction et le temps de confirmation à travers une analyse statistique et graphique réalisée avec Python.
+
 
 
 ## 8. Membres du groupe
